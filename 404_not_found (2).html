@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Not Found</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Bricolage Grotesque, Anuphan, Mali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&family=Mali:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream-bg: #FDFBF7;
+      --pink-primary: #FF6B9E;
+      --pink-dark: #E0487D;
+      --peach-accent: #FF9E7D;
+      --ink-dark: #3B2F37;
+    }
+
+    body {
+      font-family: 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      color: var(--ink-dark);
+    }
+
+    .font-display {
+      font-family: 'Bricolage Grotesque', 'Anuphan', sans-serif;
+    }
+
+    .font-cute {
+      font-family: 'Mali', 'Anuphan', cursive;
+    }
+
+    .font-mono-tech {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Stage 1: Crisp White & Red Error Mode */
+    .bg-error-mode {
+      background-color: #FFFFFF;
+      background-image: none;
+      transition: background-color 0.7s ease;
+    }
+
+    /* Stage 2, 3, 4: Japanese/Korean Stationery Paper-Cream with Dot-Grid */
+    .bg-pastel-mode {
+      background-color: #FDFBF7;
+      background-image:
+        radial-gradient(#E8DCD5 1.15px, transparent 1.15px),
+        radial-gradient(circle at 12% 16%, rgba(255, 107, 158, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 88% 84%, rgba(255, 158, 125, 0.14) 0%, transparent 45%);
+      background-size: 22px 22px, 100% 100%, 100% 100%;
+      transition: background-color 0.7s ease;
+    }
+
+    /* Tactile 3D Pushable Buttons */
+    .btn-tactile-pink {
+      background: linear-gradient(180deg, #FF7AA8 0%, #FF6B9E 100%);
+      border: 1.5px solid #E0487D;
+      border-bottom: 4px solid #C8366A;
+      transition: transform 0.1s ease, border-bottom-width 0.1s ease, filter 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-tactile-pink:hover {
+      filter: brightness(1.03);
+    }
+    .btn-tactile-pink:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-tactile-muted {
+      background: #F4ECE8;
+      color: #9A8891;
+      border: 1.5px solid #E5D7D0;
+      border-bottom: 4px solid #D8C7BE;
+      transition: transform 0.1s ease, border-bottom-width 0.1s ease;
+    }
+    .btn-tactile-muted:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-tactile-cream {
+      background: #FFFFFF;
+      border: 1.5px solid #EBDCD5;
+      border-bottom: 4px solid #DFC9BE;
+      transition: transform 0.1s ease, border-bottom-width 0.1s ease, background-color 0.15s ease;
+    }
+    .btn-tactile-cream:hover {
+      background: #FFF9F5;
+    }
+    .btn-tactile-cream:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* Stationary Decline Button (Never dodges or moves position) */
+    .btn-decline-stationary {
+      background: #FAF5F2;
+      color: #84727B;
+      border: 1.5px solid #E8DAD3;
+      border-bottom: 3.5px solid #DBC8BE;
+      transition: transform 0.1s ease, border-bottom-width 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-decline-stationary:hover {
+      background: #FFF4F7;
+      color: #C84B78;
+      border-color: #F4C2D3;
+    }
+    .btn-decline-stationary:active {
+      transform: translateY(1.5px);
+      border-bottom-width: 2px;
+    }
+
+    /* Scrapbook Card Container */
+    .scrapbook-card {
+      background: #FFFFFF;
+      border: 2px solid #F3E5DE;
+      box-shadow:
+        0 18px 40px -15px rgba(224, 72, 125, 0.15),
+        0 6px 0 0 #F3E5DE;
+    }
+
+    /* Soft Pulse for Ready Confirm Button */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 158, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 107, 158, 0); }
+    }
+    .animate-ready-pulse {
+      animation: softPulse 1.8s infinite;
+    }
+
+    /* Subtle Glow Nudge on Wish Cards when user clicks Decline 7+ times */
+    @keyframes wishNudgeGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 158, 0); border-color: #F3E5DE; }
+      50% { box-shadow: 0 0 0 4px rgba(255, 107, 158, 0.25); border-color: #FF6B9E; }
+    }
+    .animate-wish-nudge {
+      animation: wishNudgeGlow 0.9s ease-in-out;
+    }
+
+    /* Glitch Out Animation for Stage 1 */
+    @keyframes glitchOut {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      20% { transform: translate(-5px, 2px) skewX(-2deg); }
+      40% { transform: translate(5px, -2px) skewX(2deg); }
+      65% { transform: translate(-3px, 1px); opacity: 0.65; }
+      100% { transform: translate(0, 0) scale(0.95); opacity: 0; }
+    }
+    .animate-glitch-out {
+      animation: glitchOut 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+    }
+
+    /* Pop-in Animation */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      70% { opacity: 1; transform: scale(1.015) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Gentle Shake */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: gentleShake 0.36s ease-in-out;
+    }
+
+    /* Cute Subtle In-Place Shake for "ไม่ใช้พร" Button */
+    @keyframes cuteShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-3.5px) rotate(-1deg); }
+      40% { transform: translateX(3.5px) rotate(1deg); }
+      60% { transform: translateX(-2.5px) rotate(-0.7deg); }
+      80% { transform: translateX(2.5px) rotate(0.7deg); }
+    }
+    .animate-cute-shake {
+      animation: cuteShake 0.35s ease-in-out;
+    }
+
+    /* Captcha Tile Interactions */
+    .captcha-tile {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease;
+    }
+    .captcha-tile:hover {
+      transform: translateY(-2px);
+    }
+    .captcha-tile:active {
+      transform: scale(0.92);
+    }
+    .captcha-tile.selected {
+      transform: scale(0.94);
+      border-color: #FF6B9E;
+      box-shadow: 0 0 0 3px rgba(255, 107, 158, 0.28);
+    }
+    .captcha-tile .tile-check {
+      transform: scale(0.3);
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.18s ease;
+    }
+    .captcha-tile.selected .tile-check {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Wish Card Selection State */
+    .wish-card {
+      background: #FFFFFF;
+      border: 2px solid #F3E5DE;
+      border-bottom: 4px solid #EAD7CE;
+      transition: transform 0.12s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .wish-card:hover {
+      border-color: #FFB8D0;
+      background: #FFF9FB;
+    }
+    .wish-card:active {
+      transform: translateY(1.5px);
+    }
+    .wish-card.active {
+      background: #FFF2F7;
+      border-color: #FF6B9E;
+      border-bottom-color: #E0487D;
+      box-shadow: 0 0 0 3px rgba(255, 107, 158, 0.16);
+    }
+
+    /* Floating SVG Decor in Background */
+    @keyframes floatSlow {
+      0% { transform: translateY(104vh) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(-10vh) rotate(24deg); opacity: 0; }
+    }
+    .floating-svg-item {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatSlow linear infinite;
+    }
+
+    /* Perforated VIP Coupon Ticket */
+    .vip-ticket {
+      position: relative;
+      background: linear-gradient(135deg, #FFF7FA 0%, #FFFBF2 100%);
+      border: 2px dashed #FF9EBB;
+    }
+    .ticket-notch {
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      background: #FFFFFF;
+      border-radius: 9999px;
+      transform: translateY(-50%);
+      z-index: 3;
+    }
+    .ticket-notch-left {
+      left: -14px;
+      border-right: 2px dashed #FF9EBB;
+    }
+    .ticket-notch-right {
+      right: -14px;
+      border-left: 2px dashed #FF9EBB;
+    }
+
+    /* Toast Notification */
+    @keyframes toastIn {
+      0% { opacity: 0; transform: translate(-50%, -12px) scale(0.95); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .toast-active {
+      animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body id="page-body" class="bg-error-mode min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 relative selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Background Floating SVG Sparkles & Hearts (Stages 2, 3, 4) -->
+  <div id="floating-bg" class="fixed inset-0 overflow-hidden pointer-events-none hidden z-0" aria-hidden="true"></div>
+
+  <!-- Full-screen Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Playful Toast Notification -->
+  <div id="toast-box" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm">
+    <div class="bg-[#FFF0F5] border-2 border-[#FF9EBB] text-[#C8366A] px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
+      <svg class="w-5 h-5 shrink-0 text-[#FF6B9E]" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STAGE 1: CONVINCING ERROR 404 PAGE (WHITE & RED)
+       ========================================================= -->
+  <main id="stage-1" class="w-full max-w-md z-10">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8 text-center">
+      <!-- Warning Icon -->
+      <div class="mx-auto w-14 h-14 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center mb-5">
+        <svg class="w-7 h-7 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+      </div>
+
+      <!-- Technical Error Pill -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-50 border border-red-200/80 text-red-700 font-mono-tech text-xs font-semibold tracking-wide mb-3">
+        <span class="w-2 h-2 rounded-full bg-red-600"></span>
+        ERROR 404: NOT_FOUND
+      </div>
+
+      <h1 class="font-display text-2xl sm:text-[26px] font-extrabold text-slate-900 tracking-tight leading-snug mb-2.5">
+        404 Not Found — ไม่พบหน้าเว็บที่คุณต้องการ
+      </h1>
+
+      <p class="text-sm text-slate-500 leading-relaxed mb-6">
+        ลิงก์นี้อาจเสีย หรือเซิร์ฟเวอร์หยุดทำงานชั่วคราว กรุณาลองโหลดหน้าเว็บใหม่อีกครั้ง
+      </p>
+
+      <!-- Refresh Button -->
+      <button
+        id="refresh-btn"
+        type="button"
+        class="w-full py-3.5 px-5 rounded-xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-semibold text-sm sm:text-base shadow-sm transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+      >
+        <svg id="refresh-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+        </svg>
+        <span id="refresh-btn-text">รีเฟรชหน้าเว็บ (Refresh)</span>
+      </button>
+
+      <!-- Expandable Technical Details -->
+      <div class="mt-6 pt-4 border-t border-slate-100 text-left">
+        <button
+          id="tech-toggle"
+          type="button"
+          class="w-full flex items-center justify-between text-xs text-slate-400 hover:text-slate-600 transition-colors py-1 cursor-pointer"
+          aria-expanded="false"
+        >
+          <span>รายละเอียดทางเทคนิค</span>
+          <svg id="tech-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+
+        <div id="tech-details" class="hidden mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 font-mono-tech text-[11px] text-slate-500 space-y-1.5">
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400">Status:</span>
+            <span class="text-red-600 font-semibold">ERROR 404: NOT_FOUND</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400">Reason:</span>
+            <span class="text-slate-600">ERR_NONG_PEACH_TOO_CUTE</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400">Trace ID:</span>
+            <span id="fake-req-id">tr_8f92a1c4</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400">Timestamp:</span>
+            <span id="fake-timestamp"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-[11px] text-slate-400 mt-4 font-mono-tech">
+      edge-gateway/2.4.1 • TLS 1.3
+    </p>
+  </main>
+
+  <!-- =========================================================
+       STAGE 2: PASTEL CAPTCHA VERIFICATION
+       ========================================================= -->
+  <section id="stage-2" class="hidden w-full max-w-[430px] z-10 my-auto pt-2 pb-16 sm:pb-6">
+    <div id="captcha-card" class="scrapbook-card rounded-[28px] p-4 sm:p-5">
+
+      <!-- Top Pill Badge -->
+      <div class="flex justify-center mb-3.5">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFF0F5] border border-[#FFC9DC] text-[#D93870] text-xs sm:text-[13px] font-semibold">
+          <svg class="w-4 h-4 shrink-0 text-[#FF6B9E]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span>ระบบขัดข้อง: ตรวจพบน้องพีชน่ารักเกินพิกัด</span>
+        </div>
+      </div>
+
+      <!-- Pastel Gradient Header Banner -->
+      <div class="rounded-2xl bg-gradient-to-br from-[#FF6B9E] via-[#FF7FA3] to-[#FF9E7D] p-4 text-white shadow-sm mb-3.5">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <p class="text-[11px] font-semibold tracking-wide text-white/95">
+            กรุณายืนยันตัวตนเพื่อซ่อมแซมระบบ
+          </p>
+          <span id="banner-step-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/25 text-white shrink-0">
+            0 / 9
+          </span>
+        </div>
+
+        <h2 id="captcha-prompt-display" class="font-cute text-[17px] sm:text-[19px] font-bold leading-snug break-words">
+          เลือกรูปน้องพีชคนน่ารักให้ครบทุกรูป เพื่อให้ระบบกลับมาทำงานได้ตามปกติ
+        </h2>
+        <p class="text-xs text-white/90 mt-1.5">
+          แตะเลือกรูปให้ครบทุกช่องเลยนะ
+        </p>
+      </div>
+
+      <!-- 3x3 Captcha Grid -->
+      <div id="captcha-grid" class="grid grid-cols-3 gap-2 sm:gap-2.5 mb-3.5">
+        <!-- 9 Tiles injected by JavaScript -->
+      </div>
+
+      <!-- Bottom Bar: Counter & Confirm Button -->
+      <div class="pt-3 border-t-2 border-dashed border-[#F3E5DE] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 shrink-0 rounded-full bg-[#FFF0F5] text-[#FF6B9E] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <p id="selection-counter-text" class="text-xs sm:text-[13px] font-semibold text-[#7A6A72]">
+            เลือกแล้ว <span class="text-[#FF6B9E] font-bold">0</span>/9 ช่อง
+          </p>
+        </div>
+
+        <button
+          id="verify-btn"
+          type="button"
+          class="btn-tactile-muted px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer shrink-0 inline-flex items-center gap-1.5"
+        >
+          <span>ยืนยันตัวตน</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: SUCCESS & 1 WISH SELECTION
+       ========================================================= -->
+  <section id="stage-3" class="hidden w-full max-w-[440px] z-10 my-auto pt-2 pb-16 sm:pb-6">
+    <div class="scrapbook-card rounded-[28px] p-5 sm:p-6">
+      <!-- Celebratory SVG Ribbon / Sparkles Badge -->
+      <div class="flex flex-col items-center text-center mb-5">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FFF0F5] to-[#FFF4E6] border-2 border-[#FFD6E5] flex items-center justify-center mb-3 relative">
+          <svg class="w-9 h-9 text-[#FF6B9E]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.35 5.45L20 9.24l-4.5 3.9L16.82 19 12 16.05 7.18 19l1.32-5.86L4 9.24l5.65-1.79L12 2z"/>
+          </svg>
+          <svg class="w-4 h-4 text-[#FF9E7D] absolute -top-1.5 -right-1.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+          </svg>
+        </div>
+
+        <h2 class="font-cute text-2xl sm:text-[26px] font-bold text-[#3B2F37] leading-snug">
+          สำเร็จแล้ววว น้องพีชเก่งมาก!
+        </h2>
+        <p id="stage3-subtitle-display" class="text-xs sm:text-sm text-[#7A6A72] leading-relaxed mt-1.5 max-w-xs">
+          ระบบกลับมาทำงานปกติแล้ว งั้นชั้นจะให้พรกับน้องพีชคนน่ารัก 1 ข้อ เลือกได้เลยยย
+        </p>
+      </div>
+
+      <!-- Wish Selection Area -->
+      <div id="wish-list" class="space-y-2.5 mb-4">
+        <!-- 4 Preset Wish Cards + 5th Custom Wish Card injected by JS -->
+      </div>
+
+      <!-- Inline Custom Wish Input (Revealed when option 5 is selected) -->
+      <div id="custom-wish-box" class="hidden mb-4 p-3.5 rounded-2xl bg-[#FFF7FA] border-2 border-[#FFD6E5] animate-pop-in">
+        <label for="custom-wish-input" class="block font-cute text-xs sm:text-sm font-bold text-[#D93870] mb-1.5">
+          พิมพ์พรที่น้องพีชอยากได้เลย:
+        </label>
+        <input
+          id="custom-wish-input"
+          type="text"
+          maxlength="80"
+          placeholder="เช่น เลี้ยงชาบู, พาไปคาเฟ่, โอนตังค์ 500..."
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#F2C6D6] focus:border-[#FF6B9E] focus:outline-none text-sm text-[#3B2F37]"
+        />
+      </div>
+
+      <!-- Single Horizontal Action Row: "ไม่ใช้พร" (Left) + "ตกลง เอาพรนี้เลย!" (Right) -->
+      <div class="flex items-stretch gap-2.5 pt-1">
+        <button
+          id="decline-wish-btn"
+          type="button"
+          class="btn-decline-stationary flex-1 min-w-0 py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold leading-snug text-center cursor-pointer flex items-center justify-center"
+        >
+          ไม่ใช้พร
+        </button>
+
+        <button
+          id="confirm-wish-btn"
+          type="button"
+          class="btn-tactile-pink flex-1 min-w-0 py-3 px-3 rounded-xl text-white font-bold text-xs sm:text-sm leading-snug cursor-pointer inline-flex items-center justify-center gap-1.5 text-center"
+        >
+          <span>ตกลง เอาพรนี้เลย!</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 4: REDEEMABLE WISH TICKET / COUPON
+       ========================================================= -->
+  <section id="stage-4" class="hidden w-full max-w-[430px] z-10 my-auto pt-2 pb-16 sm:pb-6">
+    <div class="scrapbook-card rounded-[28px] p-5 sm:p-6 text-center">
+      <!-- Top Ribbon Header -->
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold mb-4">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>ออกคูปองพรวิเศษเรียบร้อยแล้ว!</span>
+      </div>
+
+      <!-- Stationery Perforated VIP Ticket -->
+      <div class="vip-ticket rounded-2xl p-5 mb-5 text-left relative">
+        <div class="ticket-notch ticket-notch-left"></div>
+        <div class="ticket-notch ticket-notch-right"></div>
+
+        <!-- Custom SVG Stamp: APPROVED • คนน่ารักตัวจริง -->
+        <div class="flex items-start justify-between gap-2 border-b-2 border-dashed border-[#FFD6E5] pb-3.5 mb-4">
+          <div>
+            <p class="font-display text-[10px] font-extrabold uppercase tracking-widest text-[#FF6B9E]">
+              MAGIC WISH VOUCHER
+            </p>
+            <h3 class="font-cute text-lg sm:text-xl font-bold text-[#3B2F37] mt-0.5">
+              คูปองพรวิเศษ VIP ของน้องพีช
+            </h3>
+          </div>
+
+          <div class="shrink-0 -rotate-6 px-2.5 py-1 rounded-xl border-2 border-emerald-500/80 bg-emerald-50/90 text-emerald-700 text-center">
+            <div class="font-display text-[9px] font-extrabold tracking-wider leading-none">APPROVED</div>
+            <div class="text-[9px] font-bold leading-tight mt-0.5">น้องพีชน่ารักตัวจริง</div>
+          </div>
+        </div>
+
+        <!-- Chosen Wish Highlight -->
+        <div class="bg-white/95 rounded-xl p-4 border border-[#FFE0EB] mb-4 text-center">
+          <p class="text-[11px] font-semibold text-[#9E8893] mb-1">
+            พรที่น้องพีชเลือกใช้สิทธิ์:
+          </p>
+          <p id="ticket-wish-display" class="font-cute text-base sm:text-lg font-bold text-[#D93870] leading-snug break-words">
+            โอนตังค์ให้กินชาบู / หมูกระทะ
+          </p>
+        </div>
+
+        <!-- Ticket Metadata -->
+        <div class="flex items-center justify-between text-[11px] text-[#8E7D86] font-medium">
+          <span class="font-mono-tech font-bold text-[#FF6B9E]">#PEACH-404-VIP</span>
+          <span>วันหมดอายุ: ไม่มีวันหมดอายุ</span>
+        </div>
+
+        <div class="mt-2 flex items-center justify-between text-[11px] text-[#9E8893]">
+          <span>เวลาที่ได้รับพร:</span>
+          <span id="ticket-time-display" class="font-medium text-[#5C4B54]"></span>
+        </div>
+
+        <!-- Subtle Google Sheet Sync Status Pill (Visible only when APPS_SCRIPT_URL is set) -->
+        <div id="sheet-status-wrap" class="hidden mt-3 flex justify-center">
+          <div id="sheet-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0F5] border border-[#FFD6E5] text-[#D93870] text-[11px] font-semibold">
+            <span id="sheet-status-dot" class="w-2 h-2 rounded-full bg-[#FF6B9E] animate-pulse"></span>
+            <span id="sheet-status-text">กำลังบันทึกพรลงสมุด...</span>
+          </div>
+        </div>
+
+        <p class="mt-3 pt-2.5 border-t border-[#FFE5EE] text-center text-xs font-bold text-[#D93870]">
+          แคปหน้าจอนี้ส่งกลับมาทวงพรได้เลยนะน้องพีช!
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button
+          id="replay-confetti-btn"
+          type="button"
+          class="flex-1 btn-tactile-pink py-3 px-4 rounded-xl text-white font-bold text-sm cursor-pointer inline-flex items-center justify-center gap-1.5"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+          </svg>
+          <span>ยิงพลุอีกรอบ</span>
+        </button>
+        <button
+          id="change-wish-btn"
+          type="button"
+          class="flex-1 btn-tactile-cream py-3 px-4 rounded-xl text-[#5C4B54] font-semibold text-sm cursor-pointer inline-flex items-center justify-center gap-1.5"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+          </svg>
+          <span>ขอเปลี่ยนพรใหม่</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CREATOR MODE FLOATING BUTTON (Hidden when IS_EXPORTED = true)
+       ========================================================= -->
+  <div id="creator-fab-wrap" class="fixed bottom-4 right-4 z-30">
+    <button
+      id="open-creator-modal-btn"
+      type="button"
+      class="btn-tactile-cream inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold text-[#5C4B54] shadow-md cursor-pointer"
+    >
+      <svg class="w-4 h-4 text-[#FF6B9E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+      </svg>
+      <span>ตั้งค่ารูป &amp; พร (คนทำ)</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       CREATOR MODE MODAL
+       ========================================================= -->
+  <div id="creator-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#3B2F37]/45 backdrop-blur-xs">
+    <div class="scrapbook-card w-full max-w-md max-h-[90vh] overflow-y-auto rounded-[28px] p-5 sm:p-6 bg-[#FDFBF7] animate-pop-in">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-3 pb-3.5 border-b-2 border-dashed border-[#F0E2DA]">
+        <div>
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#FF6B9E]">
+            Creator Studio
+          </span>
+          <h3 class="font-cute text-lg sm:text-xl font-bold text-[#3B2F37] mt-0.5">
+            ตั้งค่ารูป &amp; พร ก่อนส่งแกล้ง
+          </h3>
+        </div>
+        <button
+          id="close-creator-modal-btn"
+          type="button"
+          aria-label="ปิดหน้าต่าง"
+          class="w-8 h-8 rounded-full bg-white border border-[#EBDCD5] hover:bg-[#FFF0F5] text-[#7A6A72] flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 1. Upload Photos (1-9) -->
+      <div class="mt-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-[#3B2F37]">1. อัปโหลดรูปน้องพีช (1–9 รูป)</span>
+          <button
+            id="reset-photos-btn"
+            type="button"
+            class="hidden text-[11px] font-semibold text-[#D93870] hover:underline cursor-pointer"
+          >
+            กลับไปใช้ภาพวาดเดิม
+          </button>
+        </div>
+
+        <label
+          for="creator-photo-input"
+          class="flex flex-col items-center justify-center gap-1 w-full p-3.5 rounded-2xl border-2 border-dashed border-[#F2B8CB] bg-white hover:bg-[#FFF7FA] transition-colors cursor-pointer text-center"
+        >
+          <svg class="w-6 h-6 text-[#FF6B9E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <span class="text-xs font-semibold text-[#3B2F37]">กดเพื่อเลือกรูปจากเครื่อง</span>
+          <span class="text-[11px] text-[#8E7D86]">เลือกน้อยกว่า 9 รูปได้ ระบบจะจัดเรียงให้ครบ 9 ช่องอัตโนมัติ</span>
+        </label>
+        <input id="creator-photo-input" type="file" multiple accept="image/*" class="hidden" />
+
+        <!-- 3x3 Preview Grid -->
+        <div id="creator-thumbs" class="hidden grid grid-cols-3 gap-1.5 mt-2.5"></div>
+      </div>
+
+      <!-- 2. Edit Texts & 4 Preset Wishes -->
+      <div class="mt-4 pt-4 border-t-2 border-dashed border-[#F0E2DA] space-y-3">
+        <span class="block text-xs font-bold text-[#3B2F37]">2. แก้ไขข้อความ &amp; ตัวเลือกพร</span>
+
+        <div>
+          <label for="creator-captcha-input" class="block text-[11px] font-semibold text-[#5C4B54] mb-1">
+            ข้อความหน้า Captcha (ด่าน 2)
+          </label>
+          <input
+            id="creator-captcha-input"
+            type="text"
+            maxlength="100"
+            class="w-full px-3 py-2 rounded-xl bg-white border border-[#EBDCD5] focus:border-[#FF6B9E] focus:outline-none text-xs sm:text-sm text-[#3B2F37]"
+          />
+        </div>
+
+        <div>
+          <label for="creator-stage3-input" class="block text-[11px] font-semibold text-[#5C4B54] mb-1">
+            ข้อความแสดงความยินดี (ด่าน 3)
+          </label>
+          <input
+            id="creator-stage3-input"
+            type="text"
+            maxlength="110"
+            class="w-full px-3 py-2 rounded-xl bg-white border border-[#EBDCD5] focus:border-[#FF6B9E] focus:outline-none text-xs sm:text-sm text-[#3B2F37]"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <span class="block text-[11px] font-semibold text-[#5C4B54]">พรทั้ง 4 ข้อที่ให้เลือก:</span>
+          <input id="creator-wish-0" type="text" maxlength="60" class="w-full px-3 py-2 rounded-xl bg-white border border-[#EBDCD5] focus:border-[#FF6B9E] focus:outline-none text-xs sm:text-sm text-[#3B2F37]" placeholder="พรข้อที่ 1" />
+          <input id="creator-wish-1" type="text" maxlength="60" class="w-full px-3 py-2 rounded-xl bg-white border border-[#EBDCD5] focus:border-[#FF6B9E] focus:outline-none text-xs sm:text-sm text-[#3B2F37]" placeholder="พรข้อที่ 2" />
+          <input id="creator-wish-2" type="text" maxlength="60" class="w-full px-3 py-2 rounded-xl bg-white border border-[#EBDCD5] focus:border-[#FF6B9E] focus:outline-none text-xs sm:text-sm text-[#3B2F37]" placeholder="พรข้อที่ 3" />
+          <input id="creator-wish-3" type="text" maxlength="60" class="w-full px-3 py-2 rounded-xl bg-white border border-[#EBDCD5] focus:border-[#FF6B9E] focus:outline-none text-xs sm:text-sm text-[#3B2F37]" placeholder="พรข้อที่ 4" />
+        </div>
+
+        <!-- 3. Google Apps Script URL for Google Sheets Logging -->
+        <div class="pt-3 border-t-2 border-dashed border-[#F0E2DA] space-y-2">
+          <span class="block text-xs font-bold text-[#3B2F37]">3. เชื่อมต่อ Google Sheet (เก็บประวัติการขอพร)</span>
+          <input
+            id="creator-script-url"
+            type="url"
+            placeholder="วางลิงก์ Web App URL (https://script.google.com/macros/s/.../exec)"
+            class="w-full px-3 py-2 rounded-xl bg-white border border-[#EBDCD5] focus:border-[#FF6B9E] focus:outline-none text-xs text-[#3B2F37] font-mono-tech"
+          />
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] text-[#8E7D86]">ปล่อยว่างได้ถ้ายังไม่เชื่อมต่อ</span>
+            <button
+              id="creator-test-sheet-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg bg-[#FFF0F5] hover:bg-[#FFE4EE] border border-[#FFC9DC] text-[#D93870] text-[11px] font-bold transition-colors cursor-pointer shrink-0"
+            >
+              ทดสอบส่งข้อมูล
+            </button>
+          </div>
+        </div>
+
+        <!-- Preview & Export Buttons -->
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button
+            id="creator-apply-btn"
+            type="button"
+            class="flex-1 btn-tactile-pink py-2.5 px-4 rounded-xl text-white font-bold text-xs sm:text-sm cursor-pointer"
+          >
+            บันทึกและดูตัวอย่าง
+          </button>
+          <button
+            id="creator-export-btn"
+            type="button"
+            class="flex-1 btn-tactile-cream py-2.5 px-4 rounded-xl text-[#3B2F37] font-bold text-xs sm:text-sm cursor-pointer inline-flex items-center justify-center gap-1.5"
+          >
+            <svg class="w-4 h-4 text-[#FF6B9E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>ดาวน์โหลดไฟล์พร้อมส่ง (.html)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded JSON Config for Standalone Export -->
+  <script id="app-config-data" type="application/json">
+    {
+      "IS_EXPORTED": false,
+      "APPS_SCRIPT_URL": "",
+      "captchaPrompt": "เลือกรูปน้องพีชคนน่ารักให้ครบทุกรูป เพื่อให้ระบบกลับมาทำงานได้ตามปกติ",
+      "stage3Subtitle": "ระบบกลับมาทำงานปกติแล้ว งั้นชั้นจะให้พรกับน้องพีชคนน่ารัก 1 ข้อ เลือกได้เลยยย",
+      "wishes": [
+        "โอนตังค์ให้กินชาบู / หมูกระทะ",
+        "เลี้ยงชานมไข่มุก / ขนมที่ชอบ",
+        "พาไปเที่ยว / ดูหนังด้วยกัน",
+        "ตามใจน้องพีช 1 วันเต็มๆ"
+      ],
+      "customPhotos": []
+    }
+  </script>
+
+  <script>
+    /**
+     * =========================================================================
+     * TOP-LEVEL CONFIGURATION (สามารถวางลิงก์ Apps Script ตรงนี้ได้เลย หรือใส่ผ่านโหมดคนทำ)
+     * =========================================================================
+     */
+    const CONFIG = {
+      APPS_SCRIPT_URL: "", // วาง Web App URL จาก Google Apps Script ที่นี่
+      hideMakerButton: false
+    };
+
+    const DEFAULT_TILES = [
+      { id: 0, caption: "ตอนยิ้ม", bg: "#FFE6EF", accent: "#FF6B9E", mood: "sparkle" },
+      { id: 1, caption: "ตอนง่วง", bg: "#EFE8FF", accent: "#9F7AEA", mood: "sleepy" },
+      { id: 2, caption: "ตอนเขิน", bg: "#FFEAE0", accent: "#FF9E7D", mood: "shy" },
+      { id: 3, caption: "ตอนหิว", bg: "#FFF4D6", accent: "#F59E0B", mood: "heartEyes" },
+      { id: 4, caption: "ตอนชูสองนิ้ว", bg: "#E2F7EE", accent: "#34D399", mood: "peace" },
+      { id: 5, caption: "ตอนงอน", bg: "#FCE7F3", accent: "#EC4899", mood: "pout" },
+      { id: 6, caption: "ตอนหัวเราะ", bg: "#FEF3C7", accent: "#FBBF24", mood: "happy" },
+      { id: 7, caption: "ตอนสงสัย", bg: "#E0F2FE", accent: "#38BDF8", mood: "curious" },
+      { id: 8, caption: "ตอนน่ารักเกินต้าน", bg: "#FFE4E6", accent: "#F43F5E", mood: "blushing" }
+    ];
+
+    // Exact stationary decline button text progression (7 steps)
+    const DECLINE_STEPS = [
+      "ไม่ใช้พร",
+      "จะไม่ใช้จริงหรอ น้องพีชช",
+      "จริงอ่ะ?",
+      "จริงดิ น้องพีช",
+      "โอ๋ น้องพีชคนน่ารักไม่เลือกหรอครับ",
+      "น้าาา น้องพีชเลือกสักข้อเถอะะ",
+      "เสียดายแย่เลยนะ เอาหน่อยน้าน้องพีช",
+      "ไม่ให้ปฏิเสธแล้ว น้องพีชไปเลือกพรด้านบนเลยนะ"
+    ];
+
+    function loadInitialConfig() {
+      let cfg = {
+        IS_EXPORTED: CONFIG.hideMakerButton,
+        APPS_SCRIPT_URL: CONFIG.APPS_SCRIPT_URL,
+        captchaPrompt: "เลือกรูปน้องพีชคนน่ารักให้ครบทุกรูป เพื่อให้ระบบกลับมาทำงานได้ตามปกติ",
+        stage3Subtitle: "ระบบกลับมาทำงานปกติแล้ว งั้นชั้นจะให้พรกับน้องพีชคนน่ารัก 1 ข้อ เลือกได้เลยยย",
+        wishes: [
+          "โอนตังค์ให้กินชาบู / หมูกระทะ",
+          "เลี้ยงชานมไข่มุก / ขนมที่ชอบ",
+          "พาไปเที่ยว / ดูหนังด้วยกัน",
+          "ตามใจน้องพีช 1 วันเต็มๆ"
+        ],
+        customPhotos: []
+      };
+      try {
+        const raw = document.getElementById("app-config-data").textContent;
+        const parsed = JSON.parse(raw);
+        cfg = Object.assign(cfg, parsed);
+        if (!cfg.APPS_SCRIPT_URL && CONFIG.APPS_SCRIPT_URL) {
+          cfg.APPS_SCRIPT_URL = CONFIG.APPS_SCRIPT_URL;
+        }
+        if (CONFIG.hideMakerButton) {
+          cfg.IS_EXPORTED = true;
+        }
+      } catch (e) {
+        // Fallback to defaults
+      }
+      return cfg;
+    }
+
+    const appConfig = loadInitialConfig();
+    const selectedTiles = new Set();
+    let draftPhotos = [...(appConfig.customPhotos || [])];
+    let selectedWishIndex = null; // 0..3 for preset, "custom" for option 5
+    let declineStepIndex = 0;
+    let declineClicks = 0;
+    let toastTimer = null;
+
+    // DOM References
+    const pageBody = document.getElementById("page-body");
+    const floatingBg = document.getElementById("floating-bg");
+    const toastBox = document.getElementById("toast-box");
+    const toastMessage = document.getElementById("toast-message");
+
+    const stage1 = document.getElementById("stage-1");
+    const stage2 = document.getElementById("stage-2");
+    const stage3 = document.getElementById("stage-3");
+    const stage4 = document.getElementById("stage-4");
+
+    const refreshBtn = document.getElementById("refresh-btn");
+    const refreshIcon = document.getElementById("refresh-icon");
+    const refreshBtnText = document.getElementById("refresh-btn-text");
+    const techToggle = document.getElementById("tech-toggle");
+    const techDetails = document.getElementById("tech-details");
+    const techChevron = document.getElementById("tech-chevron");
+
+    const captchaCard = document.getElementById("captcha-card");
+    const captchaPromptDisplay = document.getElementById("captcha-prompt-display");
+    const captchaGrid = document.getElementById("captcha-grid");
+    const bannerStepBadge = document.getElementById("banner-step-badge");
+    const selectionCounterText = document.getElementById("selection-counter-text");
+    const verifyBtn = document.getElementById("verify-btn");
+
+    const stage3SubtitleDisplay = document.getElementById("stage3-subtitle-display");
+    const wishList = document.getElementById("wish-list");
+    const customWishBox = document.getElementById("custom-wish-box");
+    const customWishInput = document.getElementById("custom-wish-input");
+    const confirmWishBtn = document.getElementById("confirm-wish-btn");
+    const declineWishBtn = document.getElementById("decline-wish-btn");
+
+    const ticketWishDisplay = document.getElementById("ticket-wish-display");
+    const ticketTimeDisplay = document.getElementById("ticket-time-display");
+    const sheetStatusWrap = document.getElementById("sheet-status-wrap");
+    const sheetStatusPill = document.getElementById("sheet-status-pill");
+    const sheetStatusDot = document.getElementById("sheet-status-dot");
+    const sheetStatusText = document.getElementById("sheet-status-text");
+    const replayConfettiBtn = document.getElementById("replay-confetti-btn");
+    const changeWishBtn = document.getElementById("change-wish-btn");
+
+    const creatorFabWrap = document.getElementById("creator-fab-wrap");
+    const openCreatorModalBtn = document.getElementById("open-creator-modal-btn");
+    const creatorModal = document.getElementById("creator-modal");
+    const closeCreatorModalBtn = document.getElementById("close-creator-modal-btn");
+    const creatorPhotoInput = document.getElementById("creator-photo-input");
+    const creatorThumbs = document.getElementById("creator-thumbs");
+    const resetPhotosBtn = document.getElementById("reset-photos-btn");
+    const creatorCaptchaInput = document.getElementById("creator-captcha-input");
+    const creatorStage3Input = document.getElementById("creator-stage3-input");
+    const creatorScriptUrlInput = document.getElementById("creator-script-url");
+    const creatorTestSheetBtn = document.getElementById("creator-test-sheet-btn");
+    const creatorApplyBtn = document.getElementById("creator-apply-btn");
+    const creatorExportBtn = document.getElementById("creator-export-btn");
+
+    /**
+     * Show Playful Toast
+     */
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toastBox.classList.remove("hidden");
+      toastBox.classList.remove("toast-active");
+      void toastBox.offsetWidth;
+      toastBox.classList.add("toast-active");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.add("hidden");
+      }, 3200);
+    }
+
+    /**
+     * Technical metadata for Stage 1
+     */
+    function initTechnicalDetails() {
+      const hex = Math.random().toString(16).substring(2, 10);
+      document.getElementById("fake-req-id").textContent = `tr_${hex}`;
+      const now = new Date();
+      document.getElementById("fake-timestamp").textContent = now.toISOString().replace("T", " ").slice(0, 19) + " UTC";
+    }
+
+    /**
+     * Custom Inline SVG Pastel Chibi Illustrations
+     */
+    function getChibiSVG(mood, accent) {
+      let eyes = "";
+      let mouth = "";
+      let accessory = "";
+
+      switch (mood) {
+        case "sparkle":
+          eyes = `<circle cx="38" cy="46" r="3.4" fill="#3B2F37"/><circle cx="39.2" cy="44.8" r="1.2" fill="#FFF"/><circle cx="62" cy="46" r="3.4" fill="#3B2F37"/><circle cx="63.2" cy="44.8" r="1.2" fill="#FFF"/>`;
+          mouth = `<path d="M43 56 Q50 63 57 56" stroke="#3B2F37" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+          accessory = `<path d="M76 22 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="${accent}"/>`;
+          break;
+        case "sleepy":
+          eyes = `<path d="M33 47 Q38 51 43 47" stroke="#3B2F37" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M57 47 Q62 51 67 47" stroke="#3B2F37" stroke-width="2.4" stroke-linecap="round" fill="none"/>`;
+          mouth = `<circle cx="50" cy="57" r="2.8" fill="#B8A3B0"/>`;
+          accessory = `<path d="M72 22 h7 l-7 8 h7" stroke="${accent}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+          break;
+        case "shy":
+          eyes = `<circle cx="38" cy="46" r="3" fill="#3B2F37"/><circle cx="62" cy="46" r="3" fill="#3B2F37"/>`;
+          mouth = `<path d="M46 57 Q50 60 54 57" stroke="#3B2F37" stroke-width="2.3" stroke-linecap="round" fill="none"/>`;
+          accessory = `<path d="M27 53 l4 -2 M30 55 l4 -2 M66 53 l4 -2 M69 55 l4 -2" stroke="#FF6B9E" stroke-width="1.6" stroke-linecap="round"/>`;
+          break;
+        case "heartEyes":
+          eyes = `<path d="M38 49 c-4-3-6-5-6-7 a3 3 0 0 1 6-1 a3 3 0 0 1 6 1 c0 2-2 4-6 7z" fill="#FF6B9E"/><path d="M62 49 c-4-3-6-5-6-7 a3 3 0 0 1 6-1 a3 3 0 0 1 6 1 c0 2-2 4-6 7z" fill="#FF6B9E"/>`;
+          mouth = `<path d="M44 56 Q50 63 56 56" stroke="#3B2F37" stroke-width="2.5" stroke-linecap="round" fill="none"/>`;
+          accessory = `<circle cx="77" cy="26" r="4" fill="${accent}" opacity="0.7"/>`;
+          break;
+        case "peace":
+          eyes = `<path d="M33 46 Q38 41 43 46" stroke="#3B2F37" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="62" cy="46" r="3.2" fill="#3B2F37"/>`;
+          mouth = `<path d="M44 55 Q50 61 56 55" stroke="#3B2F37" stroke-width="2.5" stroke-linecap="round" fill="none"/>`;
+          accessory = `<path d="M74 30 l2 -8 m4 8 l2 -8" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"/>`;
+          break;
+        case "pout":
+          eyes = `<circle cx="38" cy="46" r="3.4" fill="#3B2F37"/><circle cx="62" cy="46" r="3.4" fill="#3B2F37"/>`;
+          mouth = `<path d="M45 59 Q50 55 55 59" stroke="#3B2F37" stroke-width="2.5" stroke-linecap="round" fill="none"/>`;
+          accessory = `<path d="M74 23 l5 5 m0 -5 l-5 5" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>`;
+          break;
+        case "happy":
+          eyes = `<path d="M33 47 Q38 41 43 47" stroke="#3B2F37" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M57 47 Q62 41 67 47" stroke="#3B2F37" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+          mouth = `<path d="M42 54 Q50 65 58 54 Z" fill="#FF6B9E"/>`;
+          accessory = `<circle cx="23" cy="26" r="3.2" fill="${accent}"/><circle cx="77" cy="24" r="2.5" fill="${accent}"/>`;
+          break;
+        case "curious":
+          eyes = `<circle cx="38" cy="46" r="2.8" fill="#3B2F37"/><circle cx="62" cy="45" r="3.8" fill="#3B2F37"/><circle cx="63.2" cy="43.8" r="1.2" fill="#FFF"/>`;
+          mouth = `<path d="M46 57 Q50 55 54 57" stroke="#3B2F37" stroke-width="2.3" stroke-linecap="round" fill="none"/>`;
+          accessory = `<path d="M74 23 a3.5 3.5 0 1 1 3.5 3.5 v2" stroke="${accent}" stroke-width="2.3" stroke-linecap="round" fill="none"/><circle cx="77.5" cy="32.5" r="1.3" fill="${accent}"/>`;
+          break;
+        default:
+          eyes = `<circle cx="38" cy="46" r="3.6" fill="#3B2F37"/><circle cx="39.3" cy="44.7" r="1.3" fill="#FFF"/><circle cx="62" cy="46" r="3.6" fill="#3B2F37"/><circle cx="63.3" cy="44.7" r="1.3" fill="#FFF"/>`;
+          mouth = `<path d="M43 56 Q50 62 57 56" stroke="#3B2F37" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+          accessory = `<path d="M76 28 c-3.5-2.5-5.5-4.5-5.5-6.5 a2.8 2.8 0 0 1 5.5-1 a2.8 2.8 0 0 1 5.5 1 c0 2-2 4-5.5 6.5z" fill="#FF6B9E"/>`;
+      }
+
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full">
+          <circle cx="50" cy="49" r="28" fill="#FFFFFF" opacity="0.95"/>
+          <circle cx="24" cy="49" r="6" fill="#FFFFFF" opacity="0.95"/>
+          <circle cx="76" cy="49" r="6" fill="#FFFFFF" opacity="0.95"/>
+          <ellipse cx="32" cy="54" rx="5" ry="3" fill="#FFB3C9" opacity="0.75"/>
+          <ellipse cx="68" cy="54" rx="5" ry="3" fill="#FFB3C9" opacity="0.75"/>
+          ${eyes}
+          ${mouth}
+          ${accessory}
+        </svg>
+      `;
+    }
+
+    /**
+     * Render Stage 2: 3x3 Captcha Grid
+     */
+    function renderCaptchaGrid() {
+      captchaGrid.innerHTML = "";
+      const photos = appConfig.customPhotos || [];
+
+      DEFAULT_TILES.forEach((tileData, idx) => {
+        const isSelected = selectedTiles.has(idx);
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = `captcha-tile relative aspect-square rounded-2xl overflow-hidden border-2 border-[#F3E5DE] cursor-pointer focus:outline-none ${isSelected ? "selected" : ""}`;
+        tile.style.backgroundColor = tileData.bg;
+
+        const customSrc = photos.length > 0 ? photos[idx % photos.length] : null;
+
+        if (customSrc) {
+          tile.innerHTML = `
+            <img src="${customSrc}" alt="${tileData.caption}" class="w-full h-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent px-1.5 py-1">
+              <span class="block text-[10px] sm:text-[11px] font-medium text-white truncate">${tileData.caption}</span>
+            </div>
+          `;
+        } else {
+          tile.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-between p-1.5 pb-2">
+              <div class="w-full flex-1 flex items-center justify-center">
+                ${getChibiSVG(tileData.mood, tileData.accent)}
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-white/90 text-[10px] sm:text-[11px] font-semibold text-[#5C4B54] truncate max-w-full">
+                ${tileData.caption}
+              </span>
+            </div>
+          `;
+        }
+
+        const checkBadge = document.createElement("div");
+        checkBadge.className = "tile-check absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-[#FF6B9E] text-white flex items-center justify-center shadow-md border-2 border-white";
+        checkBadge.innerHTML = `
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        `;
+        tile.appendChild(checkBadge);
+
+        tile.addEventListener("click", () => {
+          if (selectedTiles.has(idx)) {
+            selectedTiles.delete(idx);
+            tile.classList.remove("selected");
+          } else {
+            selectedTiles.add(idx);
+            tile.classList.add("selected");
+          }
+          syncCaptchaUI();
+        });
+
+        captchaGrid.appendChild(tile);
+      });
+
+      syncCaptchaUI();
+    }
+
+    function syncCaptchaUI() {
+      const count = selectedTiles.size;
+      bannerStepBadge.textContent = `${count} / 9`;
+      selectionCounterText.innerHTML = `เลือกแล้ว <span class="text-[#FF6B9E] font-bold">${count}</span>/9 ช่อง`;
+
+      if (count === 9) {
+        verifyBtn.classList.remove("btn-tactile-muted");
+        verifyBtn.classList.add("btn-tactile-pink", "text-white", "animate-ready-pulse");
+      } else {
+        verifyBtn.classList.remove("btn-tactile-pink", "text-white", "animate-ready-pulse");
+        verifyBtn.classList.add("btn-tactile-muted");
+      }
+    }
+
+    /**
+     * Render Stage 3: 4 Preset Wish Cards + 5th Custom Wish Card
+     */
+    const WISH_ICONS = [
+      {
+        bg: "bg-[#FFF0F5] text-[#FF6B9E]",
+        svg: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`
+      },
+      {
+        bg: "bg-[#FFF4EB] text-[#FF8A5B]",
+        svg: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>`
+      },
+      {
+        bg: "bg-[#F4F0FF] text-[#8B5CF6]",
+        svg: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 010 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 010-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z" /></svg>`
+      },
+      {
+        bg: "bg-[#FFFBEB] text-[#F59E0B]",
+        svg: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>`
+      }
+    ];
+
+    function buildRadioIndicator(isActive) {
+      if (isActive) {
+        return `
+          <div class="w-6 h-6 shrink-0 rounded-full bg-[#FF6B9E] text-white flex items-center justify-center shadow-xs">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+          </div>
+        `;
+      }
+      return `<div class="w-6 h-6 shrink-0 rounded-full border-2 border-[#E2D4CC] bg-white"></div>`;
+    }
+
+    function renderWishCards() {
+      wishList.innerHTML = "";
+
+      // 4 Preset Wish Cards
+      (appConfig.wishes || []).forEach((wishText, idx) => {
+        const isActive = selectedWishIndex === idx;
+        const iconCfg = WISH_ICONS[idx % WISH_ICONS.length];
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `wish-card w-full p-3 rounded-2xl flex items-center justify-between gap-3 text-left cursor-pointer ${isActive ? "active" : ""}`;
+
+        const leftWrap = document.createElement("div");
+        leftWrap.className = "flex items-center gap-3 min-w-0";
+
+        const iconBox = document.createElement("div");
+        iconBox.className = `w-9 h-9 shrink-0 rounded-xl ${iconCfg.bg} flex items-center justify-center`;
+        iconBox.innerHTML = iconCfg.svg;
+
+        const label = document.createElement("span");
+        label.className = "text-xs sm:text-sm font-bold text-[#3B2F37] leading-snug break-words";
+        label.textContent = wishText;
+
+        leftWrap.appendChild(iconBox);
+        leftWrap.appendChild(label);
+
+        const radioWrap = document.createElement("div");
+        radioWrap.innerHTML = buildRadioIndicator(isActive);
+
+        btn.appendChild(leftWrap);
+        btn.appendChild(radioWrap.firstElementChild);
+
+        btn.addEventListener("click", () => {
+          selectedWishIndex = idx;
+          customWishBox.classList.add("hidden");
+          renderWishCards();
+        });
+
+        wishList.appendChild(btn);
+      });
+
+      // 5th Card: Custom Wish Input Option
+      const isCustomActive = selectedWishIndex === "custom";
+      const customBtn = document.createElement("button");
+      customBtn.type = "button";
+      customBtn.className = `wish-card w-full p-3 rounded-2xl flex items-center justify-between gap-3 text-left cursor-pointer ${isCustomActive ? "active" : ""}`;
+      customBtn.innerHTML = `
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-[#FFF0F5] text-[#FF6B9E] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+            </svg>
+          </div>
+          <span class="text-xs sm:text-sm font-bold text-[#D93870] leading-snug">พิมพ์ขอพรเองเลย...</span>
+        </div>
+        ${buildRadioIndicator(isCustomActive)}
+      `;
+
+      customBtn.addEventListener("click", () => {
+        selectedWishIndex = "custom";
+        customWishBox.classList.remove("hidden");
+        renderWishCards();
+        setTimeout(() => customWishInput.focus(), 60);
+      });
+
+      wishList.appendChild(customBtn);
+    }
+
+    function formatThaiDateTime(dateObj) {
+      try {
+        return dateObj.toLocaleString("th-TH", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        }) + " น.";
+      } catch (e) {
+        return dateObj.toISOString();
+      }
+    }
+
+    async function sendWishToGoogleSheet(payload, showCouponStatus = true) {
+      const scriptUrl = (appConfig.APPS_SCRIPT_URL || "").trim();
+      if (!scriptUrl) {
+        if (showCouponStatus) sheetStatusWrap.classList.add("hidden");
+        return false;
+      }
+
+      if (showCouponStatus) {
+        sheetStatusWrap.classList.remove("hidden");
+        sheetStatusPill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0F5] border border-[#FFD6E5] text-[#D93870] text-[11px] font-semibold";
+        sheetStatusDot.className = "w-2 h-2 rounded-full bg-[#FF6B9E] animate-pulse";
+        sheetStatusText.textContent = "กำลังบันทึกพรลงสมุด...";
+      }
+
+      try {
+        await fetch(scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        if (showCouponStatus) {
+          sheetStatusPill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold";
+          sheetStatusDot.className = "w-2 h-2 rounded-full bg-emerald-500";
+          sheetStatusText.textContent = "บันทึกพรเรียบร้อยแล้ว";
+        }
+        return true;
+      } catch (err) {
+        if (showCouponStatus) {
+          sheetStatusPill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-semibold";
+          sheetStatusDot.className = "w-2 h-2 rounded-full bg-amber-500";
+          sheetStatusText.textContent = "บันทึกลงคูปองแล้ว (ออฟไลน์)";
+        }
+        return false;
+      }
+    }
+
+    function goToStage4(finalWishText, isCustomWish = false) {
+      const now = new Date();
+      const thaiDateTimeString = formatThaiDateTime(now);
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+      ticketWishDisplay.textContent = finalWishText;
+      ticketTimeDisplay.textContent = thaiDateTimeString;
+
+      stage3.classList.add("hidden");
+      stage4.classList.remove("hidden");
+      stage4.classList.add("animate-pop-in");
+      document.title = "คูปองพรวิเศษ VIP ของน้องพีช";
+      launchCelebrationConfetti();
+
+      const payload = {
+        timestamp: thaiDateTimeString,
+        isoTime: now.toISOString(),
+        wish: finalWishText,
+        wishType: isCustomWish ? "พิมพ์ขอพรเอง" : "พรที่เลือกไว้",
+        declineClicks: declineClicks,
+        couponCode: "#PEACH-404-VIP",
+        device: isMobile ? "มือถือ" : "คอมพิวเตอร์"
+      };
+      sendWishToGoogleSheet(payload, true);
+    }
+
+    // Confirm Selected Wish (handles both Preset & Custom Wish)
+    confirmWishBtn.addEventListener("click", () => {
+      if (selectedWishIndex === null) {
+        showToast("เลือกพรด้านบนก่อนนะน้องพีช!");
+        return;
+      }
+      if (selectedWishIndex === "custom") {
+        const val = customWishInput.value.trim();
+        if (!val) {
+          showToast("พิมพ์พรที่อยากได้ก่อนนะน้องพีช!");
+          customWishInput.focus();
+          return;
+        }
+        goToStage4(val, true);
+        return;
+      }
+      if (typeof selectedWishIndex === "number" && appConfig.wishes[selectedWishIndex]) {
+        goToStage4(appConfig.wishes[selectedWishIndex], false);
+      }
+    });
+
+    customWishInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        confirmWishBtn.click();
+      }
+    });
+
+    /**
+     * Special Stationary "ไม่ใช้พร" Button
+     * Stays firmly in place, triggers a subtle cute shake on every click,
+     * and cycles pleading text directly on the button
+     */
+    declineWishBtn.addEventListener("click", () => {
+      declineClicks++;
+
+      // Re-trigger subtle in-place shake reliably on every click
+      declineWishBtn.classList.remove("animate-cute-shake");
+      void declineWishBtn.offsetWidth;
+      declineWishBtn.classList.add("animate-cute-shake");
+
+      if (declineStepIndex < DECLINE_STEPS.length - 1) {
+        declineStepIndex++;
+        declineWishBtn.textContent = DECLINE_STEPS[declineStepIndex];
+      } else {
+        // Stay on final message, keep clickable for shake, and gently glow wish cards above
+        declineWishBtn.textContent = DECLINE_STEPS[DECLINE_STEPS.length - 1];
+        document.querySelectorAll(".wish-card").forEach((card) => {
+          card.classList.remove("animate-wish-nudge");
+          void card.offsetWidth;
+          card.classList.add("animate-wish-nudge");
+        });
+      }
+    });
+
+    /**
+     * Sync Text Config to UI
+     */
+    function syncTextsToUI() {
+      captchaPromptDisplay.textContent = appConfig.captchaPrompt;
+      stage3SubtitleDisplay.textContent = appConfig.stage3Subtitle;
+      renderWishCards();
+    }
+
+    /**
+     * =========================================================================
+     * CREATOR MODE (Upload 1-9 Photos, Edit Texts, Export Standalone HTML)
+     * =========================================================================
+     */
+    function openCreatorModal() {
+      draftPhotos = [...(appConfig.customPhotos || [])];
+      creatorCaptchaInput.value = appConfig.captchaPrompt;
+      creatorStage3Input.value = appConfig.stage3Subtitle;
+      creatorScriptUrlInput.value = appConfig.APPS_SCRIPT_URL || "";
+      appConfig.wishes.forEach((w, i) => {
+        const input = document.getElementById(`creator-wish-${i}`);
+        if (input) input.value = w;
+      });
+      renderCreatorThumbs();
+      creatorModal.classList.remove("hidden");
+    }
+
+    function closeCreatorModal() {
+      creatorModal.classList.add("hidden");
+    }
+
+    function renderCreatorThumbs() {
+      creatorThumbs.innerHTML = "";
+      if (draftPhotos.length === 0) {
+        creatorThumbs.classList.add("hidden");
+        resetPhotosBtn.classList.add("hidden");
+        return;
+      }
+      creatorThumbs.classList.remove("hidden");
+      resetPhotosBtn.classList.remove("hidden");
+      for (let i = 0; i < 9; i++) {
+        const src = draftPhotos[i % draftPhotos.length];
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Preview ${i + 1}`;
+        img.className = "w-full aspect-square object-cover rounded-xl border border-[#F0E2DA]";
+        creatorThumbs.appendChild(img);
+      }
+    }
+
+    function compressImageToDataURL(file, maxWidth = 400) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / Math.max(img.width, img.height));
+            const w = Math.round(img.width * scale);
+            const h = Math.round(img.height * scale);
+            const c = document.createElement("canvas");
+            c.width = w;
+            c.height = h;
+            const cctx = c.getContext("2d");
+            cctx.drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL("image/jpeg", 0.8));
+          };
+          img.onerror = () => resolve(null);
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    creatorPhotoInput.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 9);
+      if (files.length === 0) return;
+
+      const compressed = [];
+      for (const file of files) {
+        const dataUrl = await compressImageToDataURL(file, 400);
+        if (dataUrl) compressed.push(dataUrl);
+      }
+      if (compressed.length > 0) {
+        draftPhotos = compressed;
+        renderCreatorThumbs();
+      }
+      creatorPhotoInput.value = "";
+    });
+
+    resetPhotosBtn.addEventListener("click", () => {
+      draftPhotos = [];
+      renderCreatorThumbs();
+    });
+
+    function applyCreatorSettings() {
+      const cp = creatorCaptchaInput.value.trim();
+      const s3 = creatorStage3Input.value.trim();
+      if (cp) appConfig.captchaPrompt = cp;
+      if (s3) appConfig.stage3Subtitle = s3;
+      appConfig.APPS_SCRIPT_URL = creatorScriptUrlInput.value.trim();
+
+      appConfig.wishes = [0, 1, 2, 3].map((i) => {
+        const val = document.getElementById(`creator-wish-${i}`).value.trim();
+        return val || appConfig.wishes[i];
+      });
+      appConfig.customPhotos = [...draftPhotos];
+
+      syncTextsToUI();
+      renderCaptchaGrid();
+      closeCreatorModal();
+      showToast("บันทึกการตั้งค่าเรียบร้อย!");
+    }
+
+    creatorTestSheetBtn.addEventListener("click", async () => {
+      const testUrl = creatorScriptUrlInput.value.trim();
+      if (!testUrl) {
+        showToast("กรุณาวางลิงก์ Google Apps Script URL ก่อนนะ");
+        creatorScriptUrlInput.focus();
+        return;
+      }
+      appConfig.APPS_SCRIPT_URL = testUrl;
+      const originalText = creatorTestSheetBtn.textContent;
+      creatorTestSheetBtn.disabled = true;
+      creatorTestSheetBtn.textContent = "กำลังส่ง...";
+
+      const now = new Date();
+      const ok = await sendWishToGoogleSheet({
+        timestamp: formatThaiDateTime(now),
+        isoTime: now.toISOString(),
+        wish: "[ทดสอบระบบ] เชื่อมต่อ Google Sheet สำเร็จ!",
+        wishType: "ทดสอบระบบ",
+        declineClicks: 0,
+        couponCode: "#TEST-404",
+        device: /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ? "มือถือ" : "คอมพิวเตอร์"
+      }, false);
+
+      creatorTestSheetBtn.disabled = false;
+      creatorTestSheetBtn.textContent = originalText;
+      if (ok) {
+        showToast("ส่งข้อมูลทดสอบแล้ว! ลองเช็กใน Google Sheet ได้เลย");
+      } else {
+        showToast("ส่งไม่สำเร็จ ลองเช็กลิงก์หรืออินเทอร์เน็ตอีกครั้งนะ");
+      }
+    });
+
+    creatorApplyBtn.addEventListener("click", applyCreatorSettings);
+
+    creatorExportBtn.addEventListener("click", () => {
+      applyCreatorSettings();
+
+      const exportConfig = {
+        IS_EXPORTED: true,
+        APPS_SCRIPT_URL: appConfig.APPS_SCRIPT_URL || "",
+        captchaPrompt: appConfig.captchaPrompt,
+        stage3Subtitle: appConfig.stage3Subtitle,
+        wishes: appConfig.wishes,
+        customPhotos: appConfig.customPhotos
+      };
+
+      const clonedDoc = document.documentElement.cloneNode(true);
+      const configScript = clonedDoc.querySelector("#app-config-data");
+      if (configScript) {
+        configScript.textContent = JSON.stringify(exportConfig);
+      }
+
+      // Reset exported DOM to Stage 1 (404 Error) & hide Creator Mode
+      const cBody = clonedDoc.querySelector("#page-body");
+      if (cBody) {
+        cBody.classList.remove("bg-pastel-mode");
+        cBody.classList.add("bg-error-mode");
+      }
+      const cTitle = clonedDoc.querySelector("title");
+      if (cTitle) cTitle.textContent = "404 Not Found";
+
+      const cStage1 = clonedDoc.querySelector("#stage-1");
+      const cStage2 = clonedDoc.querySelector("#stage-2");
+      const cStage3 = clonedDoc.querySelector("#stage-3");
+      const cStage4 = clonedDoc.querySelector("#stage-4");
+      const cFloat = clonedDoc.querySelector("#floating-bg");
+      const cFab = clonedDoc.querySelector("#creator-fab-wrap");
+      const cModal = clonedDoc.querySelector("#creator-modal");
+      const cToast = clonedDoc.querySelector("#toast-box");
+
+      if (cStage1) cStage1.classList.remove("hidden", "animate-glitch-out");
+      if (cStage2) cStage2.classList.add("hidden");
+      if (cStage3) cStage3.classList.add("hidden");
+      if (cStage4) cStage4.classList.add("hidden");
+      if (cFloat) {
+        cFloat.classList.add("hidden");
+        cFloat.innerHTML = "";
+      }
+      if (cFab) cFab.classList.add("hidden");
+      if (cModal) cModal.classList.add("hidden");
+      if (cToast) cToast.classList.add("hidden");
+
+      const htmlString = "<!DOCTYPE html>\n" + clonedDoc.outerHTML;
+      const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "error-404-you.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    openCreatorModalBtn.addEventListener("click", openCreatorModal);
+    closeCreatorModalBtn.addEventListener("click", closeCreatorModal);
+    creatorModal.addEventListener("click", (e) => {
+      if (e.target === creatorModal) closeCreatorModal();
+    });
+
+    /**
+     * =========================================================================
+     * FLOATING SVG BACKGROUND DECOR
+     * =========================================================================
+     */
+    function initFloatingBackground() {
+      floatingBg.innerHTML = "";
+      const svgTemplates = [
+        `<svg width="20" height="20" viewBox="0 0 24 24" fill="#FF8BB3"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+        `<svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB28C"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>`,
+        `<svg width="16" height="16" viewBox="0 0 24 24" fill="#FDE08D"><circle cx="12" cy="12" r="7"/></svg>`
+      ];
+
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement("div");
+        el.className = "floating-svg-item";
+        el.innerHTML = svgTemplates[i % svgTemplates.length];
+        el.style.left = `${Math.random() * 94}%`;
+        el.style.animationDuration = `${10 + Math.random() * 10}s`;
+        el.style.animationDelay = `${Math.random() * 8}s`;
+        floatingBg.appendChild(el);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * HTML5 CANVAS CONFETTI ENGINE
+     * =========================================================================
+     */
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    const CONFETTI_COLORS = ["#FF6B9E", "#FF9E7D", "#FDE047", "#6EE7B7", "#C4B5FD", "#93C5FD"];
+
+    function spawnConfettiBurst(originX, originY, count = 80) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 11;
+        const r = Math.random();
+        confettiParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (4 + Math.random() * 5),
+          size: 6 + Math.random() * 6,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          shape: r < 0.35 ? "heart" : (r < 0.65 ? "star" : "rect"),
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 10,
+          gravity: 0.22 + Math.random() * 0.08,
+          drag: 0.985,
+          opacity: 1
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function drawHeart(c, x, y, s) {
+      c.beginPath();
+      const top = s * 0.3;
+      c.moveTo(x, y + top);
+      c.bezierCurveTo(x, y, x - s / 2, y, x - s / 2, y + top);
+      c.bezierCurveTo(x - s / 2, y + (s + top) / 2, x, y + (s + top) / 1.2, x, y + s);
+      c.bezierCurveTo(x, y + (s + top) / 1.2, x + s / 2, y + (s + top) / 2, x + s / 2, y + top);
+      c.bezierCurveTo(x + s / 2, y, x, y, x, y + top);
+      c.closePath();
+      c.fill();
+    }
+
+    function drawStar(c, cx, cy, outerR) {
+      const innerR = outerR * 0.45;
+      c.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / 4;
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r;
+        if (i === 0) c.moveTo(x, y);
+        else c.lineTo(x, y);
+      }
+      c.closePath();
+      c.fill();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotationSpeed;
+
+        if (p.y > canvas.height * 0.8) p.opacity -= 0.022;
+        if (p.opacity <= 0 || p.y > canvas.height + 30) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === "heart") {
+          drawHeart(ctx, 0, -p.size / 2, p.size * 1.25);
+        } else if (p.shape === "star") {
+          drawStar(ctx, 0, 0, p.size * 0.65);
+        } else {
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.62);
+        }
+        ctx.restore();
+      }
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    function launchCelebrationConfetti() {
+      const w = canvas.width;
+      const h = canvas.height;
+      spawnConfettiBurst(w * 0.5, h * 0.42, 90);
+      setTimeout(() => spawnConfettiBurst(w * 0.2, h * 0.5, 55), 220);
+      setTimeout(() => spawnConfettiBurst(w * 0.8, h * 0.5, 55), 400);
+    }
+
+    /**
+     * =========================================================================
+     * STAGE TRANSITIONS
+     * =========================================================================
+     */
+    techToggle.addEventListener("click", () => {
+      const isHidden = techDetails.classList.toggle("hidden");
+      techToggle.setAttribute("aria-expanded", String(!isHidden));
+      techChevron.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
+    });
+
+    // Stage 1 -> Stage 2 (0.8s loading -> glitch -> pastel transition)
+    refreshBtn.addEventListener("click", () => {
+      if (refreshBtn.disabled) return;
+      refreshBtn.disabled = true;
+      refreshIcon.classList.add("animate-spin");
+      refreshBtnText.textContent = "กำลังเชื่อมต่อเซิร์ฟเวอร์ใหม่...";
+
+      setTimeout(() => {
+        stage1.classList.add("animate-glitch-out");
+        setTimeout(() => {
+          stage1.classList.add("hidden");
+          stage1.classList.remove("animate-glitch-out");
+
+          pageBody.classList.remove("bg-error-mode");
+          pageBody.classList.add("bg-pastel-mode");
+          document.title = "ระบบขัดข้อง: ตรวจพบน้องพีชน่ารักเกินพิกัด";
+
+          floatingBg.classList.remove("hidden");
+          stage2.classList.remove("hidden");
+          stage2.classList.add("animate-pop-in");
+        }, 420);
+      }, 800);
+    });
+
+    // Stage 2 -> Stage 3
+    verifyBtn.addEventListener("click", () => {
+      if (selectedTiles.size < 9) {
+        showToast("ยังเลือกไม่ครบนะ! น้องพีชคนน่ารักอยู่ครบทั้ง 9 ช่องเลย ลองดูดีๆ สิ");
+        captchaCard.classList.remove("animate-shake");
+        void captchaCard.offsetWidth;
+        captchaCard.classList.add("animate-shake");
+        return;
+      }
+
+      stage2.classList.add("hidden");
+      stage3.classList.remove("hidden");
+      stage3.classList.add("animate-pop-in");
+      document.title = "สำเร็จแล้ววว น้องพีชเก่งมาก!";
+      launchCelebrationConfetti();
+    });
+
+    // Stage 4 Buttons
+    replayConfettiBtn.addEventListener("click", launchCelebrationConfetti);
+
+    changeWishBtn.addEventListener("click", () => {
+      stage4.classList.add("hidden");
+      stage4.classList.remove("animate-pop-in");
+      stage3.classList.remove("hidden");
+      stage3.classList.add("animate-pop-in");
+      document.title = "สำเร็จแล้ววว น้องพีชเก่งมาก!";
+    });
+
+    // Initialize on Window Load
+    window.onload = function () {
+      resizeCanvas();
+      initTechnicalDetails();
+      initFloatingBackground();
+      syncTextsToUI();
+      renderCaptchaGrid();
+
+      if (appConfig.IS_EXPORTED) {
+        creatorFabWrap.classList.add("hidden");
+      }
+    };
+
+    window.addEventListener("resize", resizeCanvas);
+  </script>
+</body>
+</html>
